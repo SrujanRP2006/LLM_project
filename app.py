@@ -7,3 +7,5 @@ st.title("AI Interview Assistant")
 
 st.caption("Lanched by Srujan RP")
 
+st.caption("This application generates Questions and answers for interviews")
+
