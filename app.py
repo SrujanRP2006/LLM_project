@@ -1,5 +1,5 @@
 import streamlit as st
-import groq as Groq
+from groq import groq
 
 st.set_page_config(page_title = "myapp_llm", layout  = "centered")
 
@@ -11,8 +11,26 @@ st.caption("This application generates Questions and answers for interviews")
 
 role = st.selectbox("job role" , ["python Developer" , "ML Developer" , "Data Analyst" , "Software Engineer" , "DevOps Engineer" , "Network Engineer" ] )
 
-role = st.selectbox("Difficulty" , ["Trainee","Biggenner","Intermediate","Advanced"])
+difficulty = st.selectbox("Difficulty" , ["Trainee","Biggenner","Intermediate","Advanced"])
 
 model = st.selectbox("Model" , ["gpt-oss-20b" , "gpt-oss-120b" , "qwen/qwen3.8-27b"])
 
 key = st.secrets['GROQ_API_KEY']
+
+prompt = "give 5 frequently asked interview questions with answers for the job role"  +  " with " + difficulty + "difficulty level"
+
+client = Groq(api_key = key)
+
+if st.button("Generate"):
+  response = client.chat.completions.create(
+    model = mymodel,
+    messages = [
+      {
+        "role" : "system",
+        "content" : prompt
+      } ],
+    temperature = 0.3
+  
+  )
+  st.write(response.choices[0].message.content)
+  st.caption("Powered by GitHub and Streamlit")
