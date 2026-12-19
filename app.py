@@ -3,13 +3,13 @@ from groq import Groq
 st.set_page_config(page_title = "myapp_llm" , layout = "centered")
 st.title("AI Interview Assistant")
 st.caption("Launched by Srujan.RP")
-st.caption("This application generates Questions and answers for interviews") 
+st.caption("This application generates Questions and answers for interviews")
 role = st.selectbox("Job role",["Python Developer","ML Developer","Data Analyst","software engineer","DevOps Engineer","Network Engineer"])
 difficulty = st.selectbox("difficulty",["begineer","intermediate","advanced"])
 mymodel = st.selectbox("Model", ["openai/gpt-oss-20b","openai/gpt-oss-120b","qwen/qwen3.8-27b"])
-num_questions = st.slider("Number of Questions",min_value=1,max_value=10,value=5,step=1)
+nq = st.slider("Number of Questions", 1, 10, 1)
 key = st.secrets['GROQ_API_KEY']
-prompt = "give" + num_questions + "frequently asked interview questions with answers for the job role"  + role + " with " + difficulty + "difficulty level"
+prompt = "give " + str(nq) + " frequently asked interview questions with answers for the job role " + role + " with " + difficulty + " difficulty level"
 client = Groq(api_key = key)
 if st.button("Generate"):
   response = client.chat.completions.create(
