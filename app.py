@@ -12,13 +12,13 @@ section = st.sidebar.radio("Select Section",["Page Info","Profile"])
 
 if section == "Page Info":
 
-  st.sidebar.header("🤖 AI Interview Assistant")
+  st.sidebar.header(" AI Interview Assistant")
 
   st.sidebar.write("An AI-powered application designed to help students and professionals prepare for technical interviews.")
 
   st.sidebar.divider()
 
-  st.sidebar.subheader("📌 Features")
+  st.sidebar.subheader(" Features")
 
   st.sidebar.markdown("""
   - AI-generated interview questions
@@ -31,7 +31,7 @@ if section == "Page Info":
 
   st.sidebar.divider()
 
-  st.sidebar.subheader("🛠️ Technologies Used")
+  st.sidebar.subheader("Technologies Used")
 
   st.sidebar.markdown("""
   - Python
@@ -44,7 +44,7 @@ if section == "Page Info":
 
   st.sidebar.divider()
 
-  st.sidebar.subheader("📖 How to Use")
+  st.sidebar.subheader("How to Use")
 
   st.sidebar.markdown("""
   1. Select your job role.
@@ -59,7 +59,7 @@ if section == "Page Info":
 
 elif section == "Profile":
 
-  st.sidebar.header("👨‍💻 Developer Profile")
+  st.sidebar.header(" Developer Profile")
 
   st.sidebar.subheader("Rahul G")
 
